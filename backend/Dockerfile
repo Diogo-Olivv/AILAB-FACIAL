@@ -1,5 +1,5 @@
 # ── Estágio 1: Builder (Compilação e Resolução de Dependências) ───────────────
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS builder
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS builder
 
 WORKDIR /build
 
@@ -28,7 +28,7 @@ RUN python scripts/download_models.py && chmod -R a+rX /build/.insightface
 
 
 # ── Estágio 2: Runner de Produção (Hardened & Sem Compiladores) ────────────────
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS runner
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS runner
 
 # Dependências estritamente dinâmicas em runtime (sem build-essential, gcc ou make)
 RUN apt-get update && apt-get install -y --no-install-recommends \
